@@ -1,0 +1,61 @@
+# SCAI Vision Engine — Version History
+# To revert: git checkout v<version>
+
+CURRENT: v1.7.0
+
+---
+v1.0.0  (2026-03-25)  Stable baseline
+  - Dashboard with stats, recent tasks, "Create Vision Task with AI"
+  - Task management screen (/my-tasks) — Table / Card / Timeline views
+  - Task detail screen (/task/:id) with analytics, outlet breakdown
+  - Outlets list (/outlets) with filters, sort, kanban-style status cards
+  - Outlet audit detail (/outlets/:id) with purity scores, photo evidence
+  - Analytics screen with stage-based AppNavBar breadcrumb navigation
+  - Settings — General (theme switching Dark/Light/System), Team, Integrations, Notifications, Billing
+  - Templates library with category filters and preview cards
+  - Data Manager (standalone screen) — datasets, connections, uploads
+  - Explore screen
+  - Full theme system — CSS custom properties, ThemeContext, localStorage persistence, FOUC-free
+  - Sidebar navigation — Dashboard, Tasks, Templates, Explore, Data Manager
+  - Stage-based AppNavBar — linear back-navigation, forward navigation locked
+  - AppNavBar taskId chain — Dashboard → Task → Analytics with correct back links
+
+## v1.3.0 — AssetOnboarding Full Redesign (2026-03-26)
+
+### Changes
+- Complete rewrite of `src/screens/AssetOnboarding.jsx`
+- **Two-column layout**: 65% left (asset cards) + 35% right (sticky live dashboard)
+- **Expandable asset group cards**: each card shows asset type, brand/model, deployment count; click to expand
+- **Deployment tables**: inside each expanded card — outlet, serial, condition (clickable), notes, remove
+- **Quick-add form**: inline below each deployment table to add a deployment to any outlet
+- **Add asset type card**: inline edit mode with icon/category picker, name/brand/model/notes, optional first deployment
+- **Seed data**: HCCB Chest Cooler (5 outlets), 4-Tier Display Stand (3 outlets), Ramadan Banner Set (2 outlets, seasonal badge)
+- **Right dashboard**: summary stats grid, by-type progress bars, condition breakdown grid, outlet coverage bar, alerts panel
+- **Filter pills**: All / Cooler / Display / POSM
+- **Search**: by name or brand
+- **Live stats**: dashboard re-computes on every deployment add/remove/condition-change
+- **Bottom nav**: ← Back | N assets registered pill | Skip for now | Continue →
+
+### Revert
+  git checkout v1.2.0 -- src/screens/AssetOnboarding.jsx
+
+## v1.7.0 — Cinematic Intro Screens (2026-03-31)
+
+### Changes
+- New `src/screens/VisionIntro.jsx` — 5-slide full-screen intro experience
+- Slides cover all 4 core product value props:
+  - Slide 1: Hero — AI Visual Intelligence Network
+  - Slide 2: 1-Image Training vs Traditional (animated comparison bars)
+  - Slide 3: Edge AI — Zero cloud cost, offline capable
+  - Slide 4: GT First + Self-serve to Enterprise journey
+  - Slide 5: Summary + "Enter Dashboard →" CTA
+- Auto-advances every 5.2s with smooth progress bar
+- Pause-on-hover; click dots to jump to any slide
+- Skip button top-right at all times
+- Slide-in animation from right; accent radial glow per slide theme
+- Route: `/intro`
+- `LandingPage.jsx` — "Launch Vision →" now routes to `/intro` (then drops into `/select-product`)
+- `App.jsx` — `/intro` route registered
+
+### Revert
+  git checkout v1.6.0 -- src/screens/VisionIntro.jsx src/App.jsx src/screens/LandingPage.jsx

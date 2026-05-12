@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SCAI Vision Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      /* ─── CSS Custom Properties — theme tokens ────────────────────────── */
+      :root, [data-theme="dark"] {
+        --c-bg:            #060609;
+        --c-card:          #0C0E14;
+        --c-cardBorder:    #1A1E26;
+        --c-elevated:      #151922;
+        --c-textPrimary:   #FFFFFF;
+        --c-textSecondary: #8B95A8;
+        --c-textTertiary:  #4A5568;
+        --c-subtleBorder:  #222830;
+        --c-navBg:         #080A0F;
+        --c-inputBg:       #0E1016;
+        /* Overlays (white-alpha for dark backgrounds) */
+        --c-overlay-1:     rgba(255,255,255,0.015);
+        --c-overlay-2:     rgba(255,255,255,0.02);
+        --c-overlay-3:     rgba(255,255,255,0.03);
+        --c-overlay-3b:    rgba(255,255,255,0.035);
+        --c-overlay-4:     rgba(255,255,255,0.04);
+        --c-overlay-5:     rgba(255,255,255,0.05);
+        --c-overlay-6:     rgba(255,255,255,0.06);
+        --c-overlay-7:     rgba(255,255,255,0.07);
+        --c-overlay-8:     rgba(255,255,255,0.08);
+        --c-overlay-10:    rgba(255,255,255,0.10);
+        --c-overlay-12:    rgba(255,255,255,0.12);
+        --c-overlay-15:    rgba(255,255,255,0.15);
+        --c-overlay-20:    rgba(255,255,255,0.20);
+        --c-overlay-25:    rgba(255,255,255,0.25);
+        --c-overlay-30:    rgba(255,255,255,0.30);
+        --c-overlay-35:    rgba(255,255,255,0.35);
+        --c-overlay-45:    rgba(255,255,255,0.45);
+        --c-overlay-50:    rgba(255,255,255,0.50);
+        --c-overlay-55:    rgba(255,255,255,0.55);
+        --c-gridLine:      rgba(255,255,255,0.025);
+      }
+      [data-theme="light"] {
+        --c-bg:            #F0F4F8;
+        --c-card:          #FFFFFF;
+        --c-cardBorder:    #E2E8F0;
+        --c-elevated:      #DBEAFE;
+        --c-textPrimary:   #0F172A;
+        --c-textSecondary: #475569;
+        --c-textTertiary:  #94A3B8;
+        --c-subtleBorder:  #CBD5E1;
+        --c-navBg:         #E8EFF5;
+        --c-inputBg:       #F8FAFC;
+        /* Overlays (black-alpha for light backgrounds) */
+        --c-overlay-1:     rgba(0,0,0,0.015);
+        --c-overlay-2:     rgba(0,0,0,0.025);
+        --c-overlay-3:     rgba(0,0,0,0.03);
+        --c-overlay-3b:    rgba(0,0,0,0.04);
+        --c-overlay-4:     rgba(0,0,0,0.05);
+        --c-overlay-5:     rgba(0,0,0,0.055);
+        --c-overlay-6:     rgba(0,0,0,0.065);
+        --c-overlay-7:     rgba(0,0,0,0.07);
+        --c-overlay-8:     rgba(0,0,0,0.08);
+        --c-overlay-10:    rgba(0,0,0,0.09);
+        --c-overlay-12:    rgba(0,0,0,0.10);
+        --c-overlay-15:    rgba(0,0,0,0.12);
+        --c-overlay-20:    rgba(0,0,0,0.15);
+        --c-overlay-25:    rgba(0,0,0,0.18);
+        --c-overlay-30:    rgba(0,0,0,0.22);
+        --c-overlay-35:    rgba(0,0,0,0.28);
+        --c-overlay-45:    rgba(0,0,0,0.40);
+        --c-overlay-50:    rgba(0,0,0,0.45);
+        --c-overlay-55:    rgba(0,0,0,0.50);
+        --c-gridLine:      rgba(0,0,0,0.045);
+      }
+      /* Smooth color transitions on theme switch */
+      html { transition: background-color 0.25s ease; }
+      [data-theme] * {
+        transition: background-color 0.25s ease, color 0.2s ease,
+                    border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      /* Disable transitions on animated elements to avoid interference */
+      [data-theme] *[style*="animation"],
+      [data-theme] *[class*="spin"],
+      [data-theme] *[class*="pulse"] {
+        transition: none !important;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body, #root { height: 100%; }
+      body {
+        background: var(--c-bg, #0A0F1A);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
