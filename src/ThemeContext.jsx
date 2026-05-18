@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, useEffect } from "react";
 
 // ─── Theme Context ─────────────────────────────────────────────────────────────
-const ThemeContext = createContext({
+export const ThemeContext = createContext({
   theme:         "dark",
   setTheme:      () => {},
   resolvedTheme: "dark",

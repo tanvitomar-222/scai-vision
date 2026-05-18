@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:plugin": "vite build --config vite.plugin.config.js && node scripts/write-plugin-manifest.mjs",
+    "serve:plugin": "npx serve dist-plugin -l 4001 --cors",
     "lint": "eslint .",
     "preview": "vite preview"
   },
@@ -23,6 +25,7 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.4.0",
-    "vite": "^8.0.1"
+    "vite": "^8.0.1",
+    "vite-plugin-css-injected-by-js": "^3.5.2"
   }
 }
